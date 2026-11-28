@@ -11,8 +11,8 @@ public class EspModule extends Module {
 
 	@Override
 	public void onTick() {
-		for (Entity e : mc.world.getEntities()) {
-			if (e instanceof PlayerEntity && e != mc.player) {
+		for (Entity e : mc.world.getPlayers()) {
+			if (e != mc.player && !e.isGlowing()) {
 				e.setGlowing(true);
 			}
 		}

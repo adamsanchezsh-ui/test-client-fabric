@@ -21,8 +21,8 @@ import java.util.Set;
  * Chunks are scanned a few per tick so it does not cause lag spikes.
  */
 public class BlockEspModule extends Module implements EspSource {
-	private static final int CHUNKS_PER_TICK = 6;
-	private static final int RESCAN_INTERVAL = 100;
+	private static final int CHUNKS_PER_TICK = 3;
+	private static final int RESCAN_INTERVAL = 200;
 	private static final Set<Block> TARGETS = Set.of(
 			Blocks.DIAMOND_ORE, Blocks.DEEPSLATE_DIAMOND_ORE, Blocks.ANCIENT_DEBRIS,
 			Blocks.CHEST, Blocks.TRAPPED_CHEST, Blocks.ENDER_CHEST, Blocks.SPAWNER);
@@ -30,6 +30,8 @@ public class BlockEspModule extends Module implements EspSource {
 	private final Map<ChunkPos, List<Box>> byChunk = new HashMap<>();
 	private final ArrayDeque<ChunkPos> queue = new ArrayDeque<>();
 	private int cooldown;
+	private List<Box> cache = List.of();
+	private boolean dirty;
 
 	public BlockEspModule() {
 		super("BlockESP", GLFW.GLFW_KEY_UNKNOWN);
@@ -44,6 +46,8 @@ public class BlockEspModule extends Module implements EspSource {
 	protected void onDisable() {
 		byChunk.clear();
 		queue.clear();
+		cache = List.of();
+		dirty = false;
 	}
 
 	@Override
@@ -54,6 +58,7 @@ public class BlockEspModule extends Module implements EspSource {
 		}
 		for (int i = 0; i < CHUNKS_PER_TICK && !queue.isEmpty(); i++) {
 			scan(queue.poll());
+			dirty = true;
 		}
 	}
 
@@ -104,11 +109,15 @@ public class BlockEspModule extends Module implements EspSource {
 
 	@Override
 	public List<Box> boxes() {
-		List<Box> all = new ArrayList<>();
-		for (List<Box> l : byChunk.values()) {
-			all.addAll(l);
+		if (dirty) {
+			List<Box> all = new ArrayList<>();
+			for (List<Box> l : byChunk.values()) {
+				all.addAll(l);
+			}
+			cache = all;
+			dirty = false;
 		}
-		return all;
+		return cache;
 	}
 
 	@Override

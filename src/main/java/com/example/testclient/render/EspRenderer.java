@@ -16,6 +16,9 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 
 public final class EspRenderer {
+	private static final int MAX_BOXES = 1500;
+	private static final double MAX_DIST_SQ = 160.0 * 160.0;
+
 	private EspRenderer() {}
 
 	public static void init() {
@@ -42,8 +45,19 @@ public final class EspRenderer {
 				float[] c = src.color();
 				ms.push();
 				ms.translate(-cam.x, -cam.y, -cam.z);
+				int drawn = 0;
 				for (Box box : src.boxes()) {
+					if (drawn >= MAX_BOXES) {
+						break;
+					}
+					double ddx = (box.minX + box.maxX) * 0.5 - cam.x;
+					double ddy = (box.minY + box.maxY) * 0.5 - cam.y;
+					double ddz = (box.minZ + box.maxZ) * 0.5 - cam.z;
+					if (ddx * ddx + ddy * ddy + ddz * ddz > MAX_DIST_SQ) {
+						continue;
+					}
 					WorldRenderer.drawBox(ms, buf, box, c[0], c[1], c[2], c[3]);
+					drawn++;
 				}
 				MatrixStack.Entry e = ms.peek();
 				for (Vec3d t : src.tracerTargets()) {

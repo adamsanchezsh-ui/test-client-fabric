@@ -28,5 +28,7 @@
   "key.testclient.jetpack": "Toggle Jetpack",
   "key.testclient.airjump": "Toggle AirJump",
   "key.testclient.autorespawn": "Toggle AutoRespawn",
-  "key.testclient.autototem": "Toggle AutoTotem"
+  "key.testclient.autototem": "Toggle AutoTotem",
+  "key.testclient.nuker": "Toggle Nuker",
+  "key.testclient.autoeat": "Toggle AutoEat"
 }

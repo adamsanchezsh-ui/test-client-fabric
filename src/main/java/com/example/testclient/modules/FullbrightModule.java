@@ -11,7 +11,10 @@ public class FullbrightModule extends Module {
 
 	@Override
 	public void onTick() {
-		mc.player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 1000, 0, false, false));
+		StatusEffectInstance cur = mc.player.getStatusEffect(StatusEffects.NIGHT_VISION);
+		if (cur == null || cur.getDuration() < 400) {
+			mc.player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 1000, 0, false, false));
+		}
 	}
 
 	@Override

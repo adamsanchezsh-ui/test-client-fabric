@@ -37,6 +37,8 @@ public class ModuleManager {
 		modules.add(new AirJumpModule());
 		modules.add(new AutoRespawnModule());
 		modules.add(new AutoTotemModule());
+		modules.add(new NukerModule());
+		modules.add(new AutoEatModule());
 	}
 
 	public List<Module> getModules() {

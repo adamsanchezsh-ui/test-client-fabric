@@ -2,6 +2,8 @@ package com.example.testclient.modules;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.mob.HostileEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Hand;
 import org.lwjgl.glfw.GLFW;
 
@@ -21,7 +23,8 @@ public class KillAuraModule extends Module {
 		LivingEntity best = null;
 		double bestDist = RANGE * RANGE;
 		for (Entity e : mc.world.getEntities()) {
-			if (!(e instanceof LivingEntity le) || e == p || !le.isAlive()) {
+			if (!(e instanceof LivingEntity le) || e == p || !le.isAlive()
+					|| !(e instanceof PlayerEntity || e instanceof HostileEntity)) {
 				continue;
 			}
 			double d = p.squaredDistanceTo(le);
