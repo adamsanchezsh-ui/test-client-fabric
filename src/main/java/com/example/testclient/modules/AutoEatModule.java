@@ -8,6 +8,7 @@ import org.lwjgl.glfw.GLFW;
 /** Eats food from the hotbar when hunger drops to 14 or less. */
 public class AutoEatModule extends Module {
 	private boolean eating;
+	private final Setting hunger = num("Eat below", 14, 1, 19, 1);
 
 	public AutoEatModule() {
 		super("AutoEat", GLFW.GLFW_KEY_UNKNOWN);
@@ -29,7 +30,7 @@ public class AutoEatModule extends Module {
 	@Override
 	public void onTick() {
 		var p = mc.player;
-		if (p.getHungerManager().getFoodLevel() > 14) {
+		if (p.getHungerManager().getFoodLevel() > hunger.getInt()) {
 			if (eating) {
 				stopEating();
 			}

@@ -7,10 +7,9 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
 
-/** Breaks the nearest block within reach, one at a time. */
+/** Breaks the nearest block within range, one at a time. */
 public class NukerModule extends Module {
-	private static final int RADIUS = 4;
-	private static final double MAX_DIST_SQ = 4.2 * 4.2;
+	private final Setting range = num("Range", 4.0, 1.0, 5.0, 0.1);
 
 	public NukerModule() {
 		super("Nuker", GLFW.GLFW_KEY_UNKNOWN);
@@ -21,9 +20,11 @@ public class NukerModule extends Module {
 		var p = mc.player;
 		Vec3d eye = p.getEyePos();
 		BlockPos origin = p.getBlockPos();
+		int radius = (int) Math.ceil(range.get());
+		double maxSq = range.get() * range.get();
 		BlockPos best = null;
 		double bestDist = Double.MAX_VALUE;
-		for (BlockPos pos : BlockPos.iterate(origin.add(-RADIUS, -RADIUS, -RADIUS), origin.add(RADIUS, RADIUS, RADIUS))) {
+		for (BlockPos pos : BlockPos.iterate(origin.add(-radius, -radius, -radius), origin.add(radius, radius, radius))) {
 			BlockState s = mc.world.getBlockState(pos);
 			if (s.isAir() || !s.getFluidState().isEmpty() || s.getHardness(mc.world, pos) < 0) {
 				continue;
@@ -32,7 +33,7 @@ public class NukerModule extends Module {
 				continue;
 			}
 			double d = eye.squaredDistanceTo(Vec3d.ofCenter(pos));
-			if (d <= MAX_DIST_SQ && d < bestDist) {
+			if (d <= maxSq && d < bestDist) {
 				bestDist = d;
 				best = pos.toImmutable();
 			}

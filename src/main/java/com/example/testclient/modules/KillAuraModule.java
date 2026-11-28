@@ -8,7 +8,8 @@ import net.minecraft.util.Hand;
 import org.lwjgl.glfw.GLFW;
 
 public class KillAuraModule extends Module {
-	private static final double RANGE = 3.5;
+	private final Setting range = num("Range", 3.5, 2.0, 6.0, 0.1);
+	private final Setting onlyPlayers = bool("Players only", false);
 
 	public KillAuraModule() {
 		super("KillAura", GLFW.GLFW_KEY_UNKNOWN);
@@ -21,10 +22,10 @@ public class KillAuraModule extends Module {
 			return;
 		}
 		LivingEntity best = null;
-		double bestDist = RANGE * RANGE;
+		double bestDist = range.get() * range.get();
 		for (Entity e : mc.world.getEntities()) {
 			if (!(e instanceof LivingEntity le) || e == p || !le.isAlive()
-					|| !(e instanceof PlayerEntity || e instanceof HostileEntity)) {
+					|| !(e instanceof PlayerEntity || (!onlyPlayers.getBool() && e instanceof HostileEntity))) {
 				continue;
 			}
 			double d = p.squaredDistanceTo(le);

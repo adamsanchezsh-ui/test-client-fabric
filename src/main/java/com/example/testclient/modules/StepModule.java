@@ -6,6 +6,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class StepModule extends Module {
 	private static final double DEFAULT_STEP = 0.6;
+	private final Setting height = num("Height", 1.0, 0.6, 2.5, 0.1);
 
 	public StepModule() {
 		super("Step", GLFW.GLFW_KEY_UNKNOWN);
@@ -15,7 +16,7 @@ public class StepModule extends Module {
 	public void onTick() {
 		EntityAttributeInstance a = mc.player.getAttributeInstance(EntityAttributes.GENERIC_STEP_HEIGHT);
 		if (a != null) {
-			a.setBaseValue(1.0);
+			a.setBaseValue(height.get());
 		}
 	}
 

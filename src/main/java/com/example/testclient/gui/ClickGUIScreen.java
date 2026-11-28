@@ -26,11 +26,11 @@ public class ClickGUIScreen extends Screen {
 	private static final Map<String, List<String>> CATEGORIES = new LinkedHashMap<>();
 
 	static {
-		CATEGORIES.put("Combat", List.of("KillAura", "AutoClicker", "AutoTotem", "Velocity", "Reach"));
-		CATEGORIES.put("Movement", List.of("Fly", "Speed", "Sprint", "Step", "Glide", "HighJump", "AutoJump", "AirJump", "Jetpack", "Spider", "NoFall", "AutoWalk"));
-		CATEGORIES.put("Render", List.of("Fullbright", "Xray", "Zoom", "ESP", "BlockESP", "SoundESP", "Tracers"));
-		CATEGORIES.put("Player", List.of("AutoTool", "AutoRespawn", "AutoEat", "AntiAFK"));
-		CATEGORIES.put("World", List.of("Scaffold", "Nuker"));
+		CATEGORIES.put("Combat", List.of("KillAura", "AutoClicker", "AutoTotem", "AutoGap", "AutoArmor", "AutoLog", "Velocity", "Reach"));
+		CATEGORIES.put("Movement", List.of("Fly", "Speed", "Sprint", "Sneak", "Step", "Glide", "HighJump", "LongJump", "AutoJump", "AirJump", "Jetpack", "Parkour", "SafeWalk", "Spider", "FastClimb", "ElytraBoost", "NoFall", "AutoWalk"));
+		CATEGORIES.put("Render", List.of("Fullbright", "Xray", "Zoom", "ESP", "BlockESP", "StorageESP", "ItemESP", "SoundESP", "Tracers"));
+		CATEGORIES.put("Player", List.of("AutoTool", "AutoRespawn", "AutoEat", "ExpThrower", "AntiAFK"));
+		CATEGORIES.put("World", List.of("Scaffold", "Nuker", "TimeChanger"));
 	}
 
 	private static final class Panel {
@@ -91,6 +91,7 @@ public class ClickGUIScreen extends Screen {
 	@Override
 	public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
 		ctx.fill(0, 0, this.width, this.height, 0x66000000);
+		ctx.drawText(this.textRenderer, "Left click - toggle module   |   Right click - module settings", 6, this.height - 14, 0xFFB0B0C0, true);
 
 		for (Panel p : panels) {
 			ctx.fill(p.x, p.y, p.x + W, p.y + HEADER, ACCENT);
@@ -135,6 +136,8 @@ public class ClickGUIScreen extends Screen {
 				Module m = find(p.names.get(idx));
 				if (m != null && button == 0) {
 					m.toggle();
+				} else if (m != null && button == 1 && this.client != null) {
+					this.client.setScreen(new ModuleSettingsScreen(m, this));
 				}
 				return true;
 			}

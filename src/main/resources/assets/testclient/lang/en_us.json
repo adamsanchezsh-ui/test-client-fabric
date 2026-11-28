@@ -30,5 +30,18 @@
   "key.testclient.autorespawn": "Toggle AutoRespawn",
   "key.testclient.autototem": "Toggle AutoTotem",
   "key.testclient.nuker": "Toggle Nuker",
-  "key.testclient.autoeat": "Toggle AutoEat"
+  "key.testclient.autoeat": "Toggle AutoEat",
+  "key.testclient.storageesp": "Toggle StorageESP",
+  "key.testclient.itemesp": "Toggle ItemESP",
+  "key.testclient.autolog": "Toggle AutoLog",
+  "key.testclient.autogap": "Toggle AutoGap",
+  "key.testclient.autoarmor": "Toggle AutoArmor",
+  "key.testclient.safewalk": "Toggle SafeWalk",
+  "key.testclient.sneak": "Toggle Sneak",
+  "key.testclient.longjump": "Toggle LongJump",
+  "key.testclient.parkour": "Toggle Parkour",
+  "key.testclient.fastclimb": "Toggle FastClimb",
+  "key.testclient.elytraboost": "Toggle ElytraBoost",
+  "key.testclient.timechanger": "Toggle TimeChanger",
+  "key.testclient.expthrower": "Toggle ExpThrower"
 }

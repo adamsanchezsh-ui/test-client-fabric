@@ -39,6 +39,19 @@ public class ModuleManager {
 		modules.add(new AutoTotemModule());
 		modules.add(new NukerModule());
 		modules.add(new AutoEatModule());
+		modules.add(new StorageEspModule());
+		modules.add(new ItemEspModule());
+		modules.add(new AutoLogModule());
+		modules.add(new AutoGapModule());
+		modules.add(new AutoArmorModule());
+		modules.add(new SafeWalkModule());
+		modules.add(new SneakModule());
+		modules.add(new LongJumpModule());
+		modules.add(new ParkourModule());
+		modules.add(new FastClimbModule());
+		modules.add(new ElytraBoostModule());
+		modules.add(new TimeChangerModule());
+		modules.add(new ExpThrowerModule());
 	}
 
 	public List<Module> getModules() {

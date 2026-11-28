@@ -23,7 +23,7 @@ import java.util.Set;
 public class BlockEspModule extends Module implements EspSource {
 	private static final int CHUNKS_PER_TICK = 3;
 	private static final int RESCAN_INTERVAL = 200;
-	private static final Set<Block> TARGETS = Set.of(
+	private static final Set<Block> ORES = Set.of(
 			Blocks.DIAMOND_ORE, Blocks.DEEPSLATE_DIAMOND_ORE, Blocks.ANCIENT_DEBRIS,
 			Blocks.CHEST, Blocks.TRAPPED_CHEST, Blocks.ENDER_CHEST, Blocks.SPAWNER);
 
@@ -33,8 +33,17 @@ public class BlockEspModule extends Module implements EspSource {
 	private List<Box> cache = List.of();
 	private boolean dirty;
 
+	private final Set<Block> targets;
+	private final float[] color;
+
 	public BlockEspModule() {
-		super("BlockESP", GLFW.GLFW_KEY_UNKNOWN);
+		this("BlockESP", ORES, new float[]{0.1f, 0.9f, 1.0f, 1.0f});
+	}
+
+	protected BlockEspModule(String name, Set<Block> targets, float[] color) {
+		super(name, GLFW.GLFW_KEY_UNKNOWN);
+		this.targets = targets;
+		this.color = color;
 	}
 
 	@Override
@@ -83,14 +92,14 @@ public class BlockEspModule extends Module implements EspSource {
 		ChunkSection[] sections = chunk.getSectionArray();
 		for (int i = 0; i < sections.length; i++) {
 			ChunkSection sec = sections[i];
-			if (sec == null || sec.isEmpty() || !sec.hasAny(s -> TARGETS.contains(s.getBlock()))) {
+			if (sec == null || sec.isEmpty() || !sec.hasAny(s -> targets.contains(s.getBlock()))) {
 				continue;
 			}
 			int baseY = (chunk.getBottomSectionCoord() + i) << 4;
 			for (int x = 0; x < 16; x++) {
 				for (int y = 0; y < 16; y++) {
 					for (int z = 0; z < 16; z++) {
-						if (TARGETS.contains(sec.getBlockState(x, y, z).getBlock())) {
+						if (targets.contains(sec.getBlockState(x, y, z).getBlock())) {
 							double wx = cp.getStartX() + x;
 							double wy = baseY + y;
 							double wz = cp.getStartZ() + z;
@@ -122,6 +131,6 @@ public class BlockEspModule extends Module implements EspSource {
 
 	@Override
 	public float[] color() {
-		return new float[]{0.1f, 0.9f, 1.0f, 1.0f};
+		return color;
 	}
 }

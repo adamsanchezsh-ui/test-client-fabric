@@ -12,6 +12,7 @@ public abstract class Module {
 	private final String name;
 	private final KeyBinding keyBinding;
 	private boolean enabled;
+	private final java.util.List<Setting> settings = new java.util.ArrayList<>();
 
 	protected Module(String name, int defaultKey) {
 		this.name = name;
@@ -20,6 +21,22 @@ public abstract class Module {
 				InputUtil.Type.KEYSYM,
 				defaultKey,
 				"category.testclient"));
+	}
+
+	protected Setting num(String name, double def, double min, double max, double step) {
+		Setting s = Setting.number(name, def, min, max, step);
+		settings.add(s);
+		return s;
+	}
+
+	protected Setting bool(String name, boolean def) {
+		Setting s = Setting.bool(name, def);
+		settings.add(s);
+		return s;
+	}
+
+	public java.util.List<Setting> getSettings() {
+		return settings;
 	}
 
 	public String getName() {

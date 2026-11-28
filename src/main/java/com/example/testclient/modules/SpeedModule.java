@@ -4,8 +4,8 @@ import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
 
 public class SpeedModule extends Module {
-	private static final double MULTIPLIER = 1.15;
-	private static final double MAX_HORIZONTAL = 0.6;
+	private final Setting multiplier = num("Multiplier", 1.15, 1.0, 2.0, 0.01);
+	private final Setting maxSpeed = num("Max speed", 0.6, 0.2, 1.5, 0.05);
 
 	public SpeedModule() {
 		super("Speed", GLFW.GLFW_KEY_H);
@@ -19,12 +19,12 @@ public class SpeedModule extends Module {
 			return;
 		}
 		Vec3d v = p.getVelocity();
-		double x = v.x * MULTIPLIER;
-		double z = v.z * MULTIPLIER;
+		double x = v.x * multiplier.get();
+		double z = v.z * multiplier.get();
 		double h = Math.sqrt(x * x + z * z);
-		if (h > MAX_HORIZONTAL) {
-			x *= MAX_HORIZONTAL / h;
-			z *= MAX_HORIZONTAL / h;
+		if (h > maxSpeed.get()) {
+			x *= maxSpeed.get() / h;
+			z *= maxSpeed.get() / h;
 		}
 		p.setVelocity(x, v.y, z);
 	}

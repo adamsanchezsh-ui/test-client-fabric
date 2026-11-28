@@ -6,8 +6,8 @@ import org.lwjgl.glfw.GLFW;
 
 /** Raises the client-side interaction range attributes. The server still validates its own limits. */
 public class ReachModule extends Module {
-	private static final double BLOCK_REACH = 6.0;
-	private static final double ENTITY_REACH = 6.0;
+	private final Setting blockReach = num("Block reach", 6.0, 4.5, 8.0, 0.1);
+	private final Setting entityReach = num("Entity reach", 6.0, 3.0, 8.0, 0.1);
 	private static final double DEFAULT_BLOCK = 4.5;
 	private static final double DEFAULT_ENTITY = 3.0;
 
@@ -28,7 +28,7 @@ public class ReachModule extends Module {
 
 	@Override
 	public void onTick() {
-		set(BLOCK_REACH, ENTITY_REACH);
+		set(blockReach.get(), entityReach.get());
 	}
 
 	@Override
