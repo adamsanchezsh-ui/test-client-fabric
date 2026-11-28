@@ -52,6 +52,7 @@ public class ModuleManager {
 		modules.add(new ElytraBoostModule());
 		modules.add(new TimeChangerModule());
 		modules.add(new ExpThrowerModule());
+		modules.add(new TridentBoostModule());
 	}
 
 	public List<Module> getModules() {

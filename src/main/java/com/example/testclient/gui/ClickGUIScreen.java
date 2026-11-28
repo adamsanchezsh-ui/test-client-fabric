@@ -27,7 +27,7 @@ public class ClickGUIScreen extends Screen {
 
 	static {
 		CATEGORIES.put("Combat", List.of("KillAura", "AutoClicker", "AutoTotem", "AutoGap", "AutoArmor", "AutoLog", "Velocity", "Reach"));
-		CATEGORIES.put("Movement", List.of("Fly", "Speed", "Sprint", "Sneak", "Step", "Glide", "HighJump", "LongJump", "AutoJump", "AirJump", "Jetpack", "Parkour", "SafeWalk", "Spider", "FastClimb", "ElytraBoost", "NoFall", "AutoWalk"));
+		CATEGORIES.put("Movement", List.of("Fly", "Speed", "Sprint", "Sneak", "Step", "Glide", "HighJump", "LongJump", "AutoJump", "AirJump", "Jetpack", "Parkour", "SafeWalk", "Spider", "FastClimb", "ElytraBoost", "TridentBoost", "NoFall", "AutoWalk"));
 		CATEGORIES.put("Render", List.of("Fullbright", "Xray", "Zoom", "ESP", "BlockESP", "StorageESP", "ItemESP", "SoundESP", "Tracers"));
 		CATEGORIES.put("Player", List.of("AutoTool", "AutoRespawn", "AutoEat", "ExpThrower", "AntiAFK"));
 		CATEGORIES.put("World", List.of("Scaffold", "Nuker", "TimeChanger"));

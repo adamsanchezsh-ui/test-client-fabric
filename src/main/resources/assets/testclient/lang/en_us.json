@@ -43,5 +43,6 @@
   "key.testclient.fastclimb": "Toggle FastClimb",
   "key.testclient.elytraboost": "Toggle ElytraBoost",
   "key.testclient.timechanger": "Toggle TimeChanger",
-  "key.testclient.expthrower": "Toggle ExpThrower"
+  "key.testclient.expthrower": "Toggle ExpThrower",
+  "key.testclient.tridentboost": "Toggle TridentBoost"
 }
