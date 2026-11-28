@@ -5,7 +5,8 @@
   "client": [
     "BlockMixin",
     "ClientPlayNetworkHandlerMixin",
-    "GameRendererMixin"
+    "GameRendererMixin",
+    "MinecraftClientAccessor"
   ],
   "injectors": {
     "defaultRequire": 0

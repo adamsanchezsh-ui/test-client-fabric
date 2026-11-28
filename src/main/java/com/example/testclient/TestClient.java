@@ -1,6 +1,8 @@
 package com.example.testclient;
 
 import com.example.testclient.gui.ClickGUIScreen;
+import com.example.testclient.accounts.AccountManager;
+import com.example.testclient.gui.AccountButtons;
 import com.example.testclient.gui.Hud;
 import com.example.testclient.modules.ModuleManager;
 import com.example.testclient.render.EspRenderer;
@@ -21,6 +23,8 @@ public class TestClient implements ClientModInitializer {
 		modules = new ModuleManager();
 		EspRenderer.init();
 		Hud.init();
+		AccountManager.init();
+		AccountButtons.init();
 		guiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
 				"key.testclient.gui",
 				InputUtil.Type.KEYSYM,
